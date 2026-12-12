@@ -1,0 +1,23 @@
+# dependências
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# ambiente
+.env
+.env.local
+.env.*.local
+
+# logs e sistema
+npm-debug.log*
+.DS_Store
+*.pem
+.vercel
+
+# saídas de validação local
+/.validation/
