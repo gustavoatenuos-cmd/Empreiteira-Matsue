@@ -71,17 +71,26 @@ O schema `LocalBusiness` só é publicado quando houver cidade, estado e algum c
 
 ## Logotipo e fotografias
 
-| Arquivo | Uso |
+O logotipo foi recriado em vetor a partir da arte do cliente (sem a marca d'água da imagem de referência).
+Os textos estão convertidos em curvas (fonte Montserrat), então não dependem de fontes instaladas.
+
+| Arquivo em `public/brand/` | Uso |
 | --- | --- |
-| `public/brand/logo-matsue.png` | Logo para fundo claro (cabeçalho após rolagem, páginas internas) |
-| `public/brand/logo-matsue-white.png` | Logo branco para fundo escuro (hero, rodapé) |
-| `public/brand/favicon.png` | Favicon (quadrado, 512×512 recomendado) |
-| `public/images/hero.webp` | Foto real de piscina ou inspeção para o hero (opcional) |
-| `public/images/equipe.webp` | Foto do proprietário ou da equipe para a seção Sobre (opcional) |
+| `logo-matsue-horizontal.svg` / `-white.svg` | Cabeçalho do site (fundo claro / escuro) |
+| `logo-matsue.svg` / `logo-matsue-white.svg` | Logo completo (símbolo acima do nome): rodapé, materiais |
+| `logo-matsue.png`, `logo-matsue-white.png`, `logo-matsue-horizontal.png` | Redes sociais, Google, WhatsApp, dados estruturados |
+| `simbolo-matsue.svg` | Somente o símbolo |
+| `favicon.svg`, `icon-192.png`, `apple-touch-icon.png` e `src/app/favicon.ico` | Ícone da aba do navegador, celular e Google |
+
+Para alterar o desenho, edite `scripts/build-logo.py` e rode o script; depois gere os PNG/ICO com
+`scripts/export-brand-png.py`. O componente `src/components/ui/Logo.tsx` escolhe a versão certa para cada fundo.
+
+| Foto opcional | Uso |
+| --- | --- |
+| `public/images/hero.webp` | Foto real de piscina ou inspeção para o hero |
+| `public/images/equipe.webp` | Foto do proprietário ou da equipe para a seção Sobre |
 
 Basta colocar o arquivo com esse nome: o site detecta e usa automaticamente (proporções lidas do próprio arquivo).
-Enquanto os logos não existirem, aparece uma versão tipográfica provisória — **use a versão oficial limpa do logo,
-sem a marca externa da imagem de referência**.
 
 Serviços realizados: cadastre fotos/vídeos reais em `src/data/portfolio.ts` (arquivos em `public/images/servicos` e `public/videos`).
 Avaliações: copie avaliações reais do Google em `src/data/testimonials.ts`. Nunca use imagens de banco ou depoimentos inventados.

@@ -9,10 +9,12 @@ export const contentType = "image/png";
 /** Imagem de compartilhamento (Open Graph / Twitter), gerada no build. */
 export default async function OpengraphImage() {
   // Manrope (SIL Open Font License) em instâncias estáticas, geradas a partir do pacote @fontsource-variable/manrope.
-  const [extraBold, semiBold] = await Promise.all([
+  const [extraBold, semiBold, logoSvg] = await Promise.all([
     readFile(join(process.cwd(), "src/app/_og/Manrope-ExtraBold.ttf")),
     readFile(join(process.cwd(), "src/app/_og/Manrope-SemiBold.ttf")),
+    readFile(join(process.cwd(), "public/brand/logo-matsue-horizontal-white.svg")),
   ]);
+  const logo = `data:image/svg+xml;base64,${logoSvg.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -38,10 +40,7 @@ export default async function OpengraphImage() {
           <div style={{ marginTop: 28, fontSize: 40, fontWeight: 800, color: "#00C8E8" }}>Você só paga se encontrarmos o vazamento.</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 28, color: "rgba(255,255,255,0.8)" }}>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 18, fontWeight: 600, letterSpacing: 6, opacity: 0.75 }}>EMPREITEIRA</span>
-            <span style={{ fontSize: 40, fontWeight: 800, color: "#FFFFFF" }}>Matsue</span>
-          </div>
+          <img src={logo} width={382} height={80} alt="" />
           <div style={{ display: "flex", fontWeight: 600 }}>Atendimento pelo WhatsApp</div>
         </div>
       </div>

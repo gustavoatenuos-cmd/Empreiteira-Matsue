@@ -56,7 +56,7 @@ export function Header({ logoOnDark, logoOnLight, startDark = true }: Props) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-4 px-5 sm:px-8 lg:h-[72px] lg:px-10">
-        <Link href="/#inicio" className="relative flex h-10 shrink-0 items-center">
+        <Link href="/#inicio" className="relative flex h-12 shrink-0 items-center">
           <span className={`transition-opacity duration-300 ${light ? "opacity-0" : "opacity-100"}`} aria-hidden={light}>
             {logoOnDark}
           </span>
@@ -68,7 +68,7 @@ export function Header({ logoOnDark, logoOnLight, startDark = true }: Props) {
           </span>
         </Link>
 
-        <nav aria-label="Navegação principal" className="mx-auto hidden lg:block">
+        <nav aria-label="Navegação principal" className="mx-auto hidden xl:block">
           <ul className="flex items-center gap-1">
             {mainNavigation.map((item) => {
               const id = item.href.split("#")[1];
@@ -92,7 +92,7 @@ export function Header({ logoOnDark, logoOnLight, startDark = true }: Props) {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 xl:ml-0">
           <span className="hidden sm:block">
             <WhatsAppButton message={whatsappMessages.header} section="cabecalho" trackLabel="Solicitar orçamento" size="sm">
               Solicitar orçamento
@@ -114,7 +114,7 @@ export function Header({ logoOnDark, logoOnLight, startDark = true }: Props) {
           <button
             ref={toggleRef}
             type="button"
-            className={`grid size-11 place-items-center rounded-xl border transition-colors lg:hidden ${
+            className={`grid size-11 place-items-center rounded-xl border transition-colors xl:hidden ${
               light ? "border-abyss/12 text-abyss hover:bg-mist" : "border-white/20 text-white hover:bg-white/10"
             }`}
             aria-expanded={menuOpen}

@@ -18,9 +18,7 @@ import { WaterCalculator } from "@/components/sections/WaterCalculator";
 import { ConversionDock } from "@/components/ui/ConversionDock";
 import { DevNotice } from "@/components/ui/DevNotice";
 import { Logo } from "@/components/ui/Logo";
-import { media } from "@/config/company";
 import { getFaq } from "@/data/faq";
-import { publicFileExists } from "@/lib/assets";
 import { buildStructuredData, serializeJsonLd } from "@/lib/structuredData";
 import { isWhatsAppConfigured } from "@/lib/whatsapp";
 import { preload } from "react-dom";
@@ -28,8 +26,6 @@ import { preload } from "react-dom";
 function pendingItems(): string[] {
   const items: string[] = [];
   if (!isWhatsAppConfigured()) items.push("WhatsApp: defina NEXT_PUBLIC_WHATSAPP_NUMBER no .env.local.");
-  if (!publicFileExists(media.logo)) items.push("Logotipo: adicione public/brand/logo-matsue.png (versão limpa).");
-  if (!publicFileExists(media.logoWhite)) items.push("Logotipo branco: adicione public/brand/logo-matsue-white.png.");
   if (!process.env.NEXT_PUBLIC_SITE_URL) items.push("Domínio: defina NEXT_PUBLIC_SITE_URL para canonical e sitemap.");
   return items;
 }
@@ -60,7 +56,7 @@ export default function HomePage() {
         <FAQ items={faq} />
         <FinalCTA />
       </main>
-      <Footer logo={<Logo tone="light" />} />
+      <Footer logo={<Logo tone="light" variant="stacked" />} />
       <ConversionDock />
       <DiagnosticRoot />
       <DevNotice items={pendingItems()} />

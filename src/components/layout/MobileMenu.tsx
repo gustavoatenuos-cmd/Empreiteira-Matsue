@@ -58,7 +58,7 @@ export function MobileMenu({ open, onClose, onNavigate }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="fixed inset-x-0 top-0 bottom-0 z-[60] overflow-y-auto bg-white lg:hidden"
+      className="fixed inset-x-0 top-0 bottom-0 z-[60] overflow-y-auto bg-white xl:hidden"
     >
       <div className="flex h-16 items-center justify-between border-b border-line px-5 sm:px-8">
         <span className="font-display text-sm font-bold tracking-[0.14em] text-slate uppercase">Menu</span>

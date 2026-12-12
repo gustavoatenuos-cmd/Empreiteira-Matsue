@@ -36,7 +36,7 @@ export function LegalPage({
           {children}
         </article>
       </main>
-      <Footer logo={<Logo tone="light" />} />
+      <Footer logo={<Logo tone="light" variant="stacked" />} />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { company } from "@/config/company";
+import { company, media } from "@/config/company";
 import { site } from "@/config/site";
 import type { FaqItem } from "@/types";
 import { normalizeWhatsAppNumber } from "./whatsapp";
@@ -42,6 +42,8 @@ export function buildStructuredData(faq: FaqItem[]): JsonLd {
     "@id": businessId,
     name: company.name,
     url: site.url,
+    logo: `${site.url}${media.logoPng}`,
+    image: `${site.url}${media.logoPng}`,
     description: site.description,
     telephone: telephone(),
     email: company.email || undefined,

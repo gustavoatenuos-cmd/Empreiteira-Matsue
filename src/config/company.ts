@@ -32,11 +32,17 @@ export const company: CompanyConfig = {
   googleReviewCount: null,
 };
 
-/** Arquivos opcionais de mídia. Só são usados se existirem em /public. */
+/**
+ * Logotipo (recriado em vetor a partir da arte do cliente — scripts/build-logo.py)
+ * e fotografias opcionais, usadas apenas se existirem em /public.
+ */
 export const media = {
-  logo: "/brand/logo-matsue.png",
-  logoWhite: "/brand/logo-matsue-white.png",
-  favicon: "/brand/favicon.png",
+  logoHorizontal: "/brand/logo-matsue-horizontal.svg",
+  logoHorizontalWhite: "/brand/logo-matsue-horizontal-white.svg",
+  logoStacked: "/brand/logo-matsue.svg",
+  logoStackedWhite: "/brand/logo-matsue-white.svg",
+  /** PNG para dados estruturados, redes sociais e Google. */
+  logoPng: "/brand/logo-matsue.png",
   /** Fotografia real de piscina ou inspeção para o hero (opcional). */
   heroImage: "/images/hero.webp",
   heroImageAlt: "Piscina residencial com água cristalina",

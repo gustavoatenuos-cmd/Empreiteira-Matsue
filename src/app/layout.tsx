@@ -3,13 +3,10 @@ import { AnalyticsBootstrap } from "@/components/ui/AnalyticsBootstrap";
 import { ConsentBanner } from "@/components/ui/ConsentBanner";
 import { Toaster } from "@/components/ui/Toaster";
 import { TrackingScripts } from "@/components/ui/TrackingScripts";
-import { company, media } from "@/config/company";
+import { company } from "@/config/company";
 import { site } from "@/config/site";
-import { publicFileExists } from "@/lib/assets";
 import { inter, manrope } from "./fonts";
 import "./globals.css";
-
-const favicon = publicFileExists(media.favicon) ? media.favicon : "/icons/icon-provisorio.svg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,7 +32,13 @@ export const metadata: Metadata = {
     description: site.description,
   },
   robots: { index: true, follow: true },
-  icons: { icon: favicon, apple: favicon },
+  icons: {
+    icon: [
+      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: "/brand/apple-touch-icon.png", sizes: "180x180" },
+  },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
