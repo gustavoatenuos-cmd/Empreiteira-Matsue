@@ -74,3 +74,15 @@ describe("mensagens", () => {
     expect(poolPointMessage("Ralo de fundo")).toContain("ralo de fundo");
   });
 });
+
+describe("número oficial da empresa", () => {
+  it("gera link do WhatsApp com o número comercial (43) 99870-0677", async () => {
+    const { company } = await import("@/config/company");
+    const { formatPhoneBR } = await import("@/lib/format");
+    expect(normalizeWhatsAppNumber(company.whatsapp)).toBe("5543998700677");
+    expect(buildWhatsAppUrl(whatsappMessages.hero)).toBe(
+      `https://wa.me/5543998700677?text=${encodeURIComponent(whatsappMessages.hero)}`,
+    );
+    expect(formatPhoneBR(company.phone)).toBe("(43) 99870-0677");
+  });
+});

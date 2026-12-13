@@ -6,14 +6,17 @@ import type { CompanyConfig } from "@/types";
  * Preencha somente informações confirmadas pelo cliente. Campos vazios ("" ou null)
  * não aparecem no site, no rodapé nem nos dados estruturados.
  *
- * O WhatsApp é lido da variável de ambiente NEXT_PUBLIC_WHATSAPP_NUMBER
- * (veja .env.example). Não escreva números de telefone em outros arquivos.
+ * Telefone e WhatsApp: DDI + DDD + número, só dígitos. A variável de ambiente
+ * NEXT_PUBLIC_WHATSAPP_NUMBER, se definida, substitui o número abaixo (ex.: para testes).
+ * Não escreva números de telefone em outros arquivos.
  */
+const COMMERCIAL_NUMBER = "5543998700677"; // (43) 99870-0677
+
 export const company: CompanyConfig = {
   name: "Empreiteira Matsue",
   shortName: "Matsue",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-  phone: "",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || COMMERCIAL_NUMBER,
+  phone: COMMERCIAL_NUMBER,
   email: "",
   instagram: "",
   city: "",

@@ -97,7 +97,9 @@ Avaliações: copie avaliações reais do Google em `src/data/testimonials.ts`. 
 
 ## Configurar o WhatsApp
 
-Defina `NEXT_PUBLIC_WHATSAPP_NUMBER` (DDI + DDD + número, só dígitos, ex.: `55DD9XXXXXXXX`) no `.env.local` e na Vercel.
+O número comercial **(43) 99870-0677** está em `src/config/company.ts` (`COMMERCIAL_NUMBER`), usado para WhatsApp e telefone.
+Para trocar, altere essa constante (DDI + DDD + número, só dígitos). A variável `NEXT_PUBLIC_WHATSAPP_NUMBER`, se definida,
+substitui o número do WhatsApp (útil para testes).
 Todos os links são gerados por `src/lib/whatsapp.ts` (`https://wa.me/NUMERO?text=MENSAGEM`, com `encodeURIComponent`).
 Cada origem tem sua mensagem (hero, sintomas, compromisso, calculadora com o resultado real, pré-diagnóstico com todas as respostas,
 botão flutuante etc.). Sem número configurado, os botões não abrem conversas com números fictícios.
@@ -148,7 +150,7 @@ Páginas regionais (`/atendimento/[cidade]`): cadastre em `src/data/regions.ts` 
 ## Publicar na Vercel
 
 1. Em vercel.com, *Add New → Project* e importe este repositório (framework detectado: Next.js).
-2. Em *Environment Variables*, cadastre as variáveis do `.env.example` (no mínimo `NEXT_PUBLIC_SITE_URL` e `NEXT_PUBLIC_WHATSAPP_NUMBER`).
+2. Em *Environment Variables*, cadastre as variáveis do `.env.example` (no mínimo `NEXT_PUBLIC_SITE_URL`).
 3. Faça o deploy e conecte o domínio em *Settings → Domains*.
 
 As variáveis `NEXT_PUBLIC_*` são lidas no build: depois de alterá-las, faça um novo deploy.
